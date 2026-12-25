@@ -1,0 +1,11 @@
+{
+  "node": "n8n-nodes-korado-b2b-leads.koradoB2bLeads",
+  "nodeVersion": "1.0",
+  "codexVersion": "1.0",
+  "categories": ["Sales"],
+  "resources": {
+    "primaryDocumentation": [
+      { "url": "https://apify.com/korado_labs/b2b-people-phone-finder" }
+    ]
+  }
+}

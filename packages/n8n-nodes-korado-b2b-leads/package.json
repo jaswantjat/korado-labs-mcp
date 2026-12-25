@@ -1,0 +1,24 @@
+{
+  "name": "n8n-nodes-korado-b2b-leads",
+  "version": "0.1.0",
+  "description": "Synchronous B2B people search and contact enrichment for n8n. Calls the Korado Labs server directly. A miss is not charged.",
+  "license": "MIT",
+  "keywords": ["n8n-community-node-package", "b2b", "leads"],
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc && mkdir -p dist/nodes/KoradoB2bLeads && cp nodes/KoradoB2bLeads/korado.svg dist/nodes/KoradoB2bLeads/korado.svg"
+  },
+  "files": ["dist"],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": ["dist/credentials/KoradoB2bApi.credentials.js"],
+    "nodes": ["dist/nodes/KoradoB2bLeads/KoradoB2bLeads.node.js"]
+  },
+  "engines": { "node": ">=18" },
+  "peerDependencies": { "n8n-workflow": "*" },
+  "devDependencies": {
+    "@types/node": "22.13.10",
+    "n8n-workflow": "1.82.0",
+    "typescript": "5.8.2"
+  }
+}
