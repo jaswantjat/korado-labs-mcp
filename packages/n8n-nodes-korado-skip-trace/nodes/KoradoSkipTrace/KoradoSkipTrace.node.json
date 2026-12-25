@@ -1,0 +1,11 @@
+{
+  "node": "n8n-nodes-korado-skip-trace.koradoSkipTrace",
+  "nodeVersion": "1.0",
+  "codexVersion": "1.0",
+  "categories": ["Sales"],
+  "resources": {
+    "primaryDocumentation": [
+      { "url": "https://apify.com/korado_labs/us-real-estate-skip-trace" }
+    ]
+  }
+}
