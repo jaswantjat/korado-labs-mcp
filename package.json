@@ -1,0 +1,21 @@
+{
+  "name": "korado-labs-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for Korado Labs: B2B search, contact enrichment, US property skip trace, and competitor ad spy.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "korado-labs-mcp": "dist/index.js"
+  },
+  "files": ["dist", "smithery.yaml", "glama.json", "README.md"],
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": { "node": ">=18" },
+  "devDependencies": {
+    "@types/node": "22.13.10",
+    "typescript": "5.8.2"
+  }
+}

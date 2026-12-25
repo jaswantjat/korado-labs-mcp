@@ -1,0 +1,19 @@
+# https://smithery.ai/docs/build/project-config
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - apifyToken
+    properties:
+      apifyToken:
+        type: string
+        description: Your Apify API token. Charged to your Apify account.
+  commandFunction: |
+    (config) => ({
+      command: 'node',
+      args: ['dist/index.js'],
+      env: { APIFY_TOKEN: config.apifyToken }
+    })
+  exampleConfig:
+    apifyToken: apify_api_xxxxxxxx
