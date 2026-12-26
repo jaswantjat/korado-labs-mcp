@@ -1,0 +1,39 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    devDependencies:
+      '@types/node':
+        specifier: 22.13.10
+        version: 22.13.10
+      typescript:
+        specifier: 5.8.2
+        version: 5.8.2
+
+packages:
+
+  '@types/node@22.13.10':
+    resolution: {integrity: sha512-I6LPUmlxRH+O6NdvRUpq2lRswJ5IuYHdsuK6rKs6vDsQBslYdVJsY5eL3sNFsdqV/aKsVrgc7sA0L3sYdVjdnZraHvpBwaEyMN29ry+0UVJhlmYW1xsscu0aske3yArd+uPOWfW==}
+
+  typescript@5.8.2:
+    resolution: {integrity: sha512-aJn7wq13/afZc/jD9RWm3WpEcqxf0wMVZ5UdW+9OWsBlT5cV7xSV8zmelY4Rhc/O5pM3PlsUVBBZ+StWlFWkOmYb/49QboQ==}
+    engines: {node: '>=14.17'}
+    hasBin: true
+
+  undici-types@6.20.0:
+    resolution: {integrity: sha512-Ny6QZj2OanJ2uM6wV3SSkHZe3qEDdlq5jVu6gOr4K3MpQu7pqRT5HVDTZWc1RTlYcmYalY4Rhc/O5pM3PlsUVBBZ+StWlFWkOmYb/49QboQ==}
+
+snapshots:
+
+  '@types/node@22.13.10':
+    dependencies:
+      undici-types: 6.20.0
+
+  typescript@5.8.2: {}
+
+  undici-types@6.20.0: {}
