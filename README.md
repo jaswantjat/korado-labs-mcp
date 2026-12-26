@@ -1,26 +1,44 @@
-# korado-labs-mcp
+# Korado Labs MCP Server — B2B Leads, US Property Skip Trace & Competitor Ad Spy
 
-Stdio MCP server for four Korado Labs tools. The token is yours. It is not baked into this package.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![MCP](https://img.shields.io/badge/MCP-stdio-blue)](https://modelcontextprotocol.io)
+[![npm](https://img.shields.io/npm/v/korado-labs-mcp)](https://www.npmjs.com/package/korado-labs-mcp)
 
-```bash
-npx -y korado-labs-mcp
-```
+A **Model Context Protocol (MCP) server** and **n8n community nodes** for AI agents (Claude Desktop, Cursor, Claude Code, Windsurf, and any MCP client) to run **B2B lead search**, **contact and phone enrichment**, **US real estate and LLC skip tracing**, and **Meta, Google, and TikTok competitor ad spy** via Apify.
 
-Set `APIFY_TOKEN` first. Claude Desktop, Cursor, and Smithery pass it as the `apifyToken` config, which the start command maps to `APIFY_TOKEN`.
+Your `APIFY_TOKEN` stays local. It is never baked into this package.
 
-| Tool | What it calls | How it runs |
-|---|---|---|
-| `search_b2b_leads` | `POST https://korado-labs--b2b-people-phone-finder.apify.actor/search` | Synchronous. At most 25 rows. |
-| `enrich_b2b_contact` | `POST https://korado-labs--b2b-people-phone-finder.apify.actor/enrich` | Synchronous. At most 25 people. |
-| `skip_trace_us_property_llc` | `POST https://korado-labs--us-real-estate-skip-trace.apify.actor/skip-trace` | Synchronous. One address. A parcel or a contact is charged only when it is returned. |
-| `spy_competitor_ads` | `POST https://api.apify.com/v2/acts/korado_labs~meta-google-tiktok-ad-spy/run-sync-get-dataset-items` | Batch. That Actor has no standby server. The call waits up to 300 seconds. |
+---
 
-The n8n community nodes live in this same repo:
+## Available MCP Tools
 
-- `packages/n8n-nodes-korado-skip-trace` calls `POST /skip-trace` once per address.
-- `packages/n8n-nodes-korado-b2b-leads` calls `POST /search` and `POST /enrich`.
+| Tool | Use case | Endpoint / execution |
+| :--- | :--- | :--- |
+| `search_b2b_leads` | Search B2B contacts and decision-makers by role, company, or industry. | Synchronous `POST /search`. Max 25 rows. A miss is not charged. |
+| `enrich_b2b_contact` | Enrich B2B leads with verified work email and carrier-checked mobile. | Synchronous `POST /enrich`. Max 25 people. A miss is not charged. |
+| `skip_trace_us_property_llc` | Skip trace a US property address, including LLC-owned parcels, for owner contact info. | Synchronous `POST /skip-trace`. One address per call. Charged only when a parcel or contact is returned. |
+| `spy_competitor_ads` | Pull active competitor ads across Meta (Facebook/Instagram), Google, and TikTok. | Batch `run-sync-get-dataset-items`. Waits up to 300 seconds. |
 
-## Claude Desktop
+---
+
+## Example prompts for AI agents
+
+- **B2B prospecting:** "Find 15 SaaS VP of Sales contacts in Austin, TX using search_b2b_leads, then enrich their phone numbers with enrich_b2b_contact."
+- **Real estate skip tracing:** "Skip trace the LLC owner for 123 Main St, Miami, FL 33101 using skip_trace_us_property_llc."
+- **Ad intelligence:** "Use spy_competitor_ads to find active Meta, Google, and TikTok ads for [Competitor Name] and summarize their top hooks."
+
+---
+
+## Quick setup
+
+### Prerequisites
+
+- Node.js 18+
+- An [Apify API token](https://console.apify.com/account/integrations)
+
+### Claude Desktop
+
+Add to `claude_desktop_config.json`:
 
 ```json
 {
@@ -28,17 +46,42 @@ The n8n community nodes live in this same repo:
     "korado-labs": {
       "command": "npx",
       "args": ["-y", "korado-labs-mcp"],
-      "env": { "APIFY_TOKEN": "apify_api_..." }
+      "env": {
+        "APIFY_TOKEN": "apify_api_YOUR_TOKEN_HERE"
+      }
     }
   }
 }
 ```
 
-## Publish
+### Cursor
 
-`smithery.yaml`, `glama.json`, and `Dockerfile` are at the repository root.
+Add the same block to `~/.cursor/mcp.json` (or `.cursor/mcp.json` in your project root).
 
-1. `npm run build`
-2. `npm publish --access public` from this directory, and the same from each package under `packages/`.
-3. [Smithery](https://smithery.ai/new) connects this repo and reads `smithery.yaml`.
-4. [Glama](https://glama.ai/mcp/servers) takes this repo and reads `glama.json` plus the Dockerfile.
+### Claude Code
+
+```bash
+claude mcp add korado-labs -e APIFY_TOKEN=apify_api_YOUR_TOKEN_HERE -- npx -y korado-labs-mcp
+```
+
+### Docker
+
+```bash
+docker build -t korado-labs-mcp .
+docker run -i --rm -e APIFY_TOKEN=apify_api_YOUR_TOKEN_HERE korado-labs-mcp
+```
+
+---
+
+## n8n community nodes
+
+This repository also includes standalone n8n nodes under `packages/`:
+
+- [`n8n-nodes-korado-skip-trace`](https://www.npmjs.com/package/n8n-nodes-korado-skip-trace) — US real estate and LLC skip tracing via `POST /skip-trace`.
+- [`n8n-nodes-korado-b2b-leads`](https://www.npmjs.com/package/n8n-nodes-korado-b2b-leads) — B2B lead search and contact enrichment via `POST /search` and `POST /enrich`.
+
+---
+
+## License
+
+MIT © [jaswantjat](https://github.com/jaswantjat)
