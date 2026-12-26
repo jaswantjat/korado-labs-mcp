@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.jaswantjat/korado-labs-mcp",
+  "title": "Korado Labs MCP",
+  "description": "B2B lead search, contact enrichment, US property LLC skip trace, and competitor ad spy.",
+  "version": "0.1.2",
+  "websiteUrl": "https://github.com/jaswantjat/korado-labs-mcp",
+  "repository": {
+    "url": "https://github.com/jaswantjat/korado-labs-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "korado-labs-mcp",
+      "version": "0.1.2",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "APIFY_TOKEN",
+          "description": "Your Apify API token. Charged to your Apify account. Never baked into this package.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
