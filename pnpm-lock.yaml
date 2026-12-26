@@ -18,15 +18,15 @@ importers:
 packages:
 
   '@types/node@22.13.10':
-    resolution: {integrity: sha512-I6LPUmlxRH+O6NdvRUpq2lRswJ5IuYHdsuK6rKs6vDsQBslYdVJsY5eL3sNFsdqV/aKsVrgc7sA0L3sYdVjdnZraHvpBwaEyMN29ry+0UVJhlmYW1xsscu0aske3yArd+uPOWfW==}
+    resolution: {integrity: sha512-I6LPUvlRH+O6VRUqYOcMudhaIdUVWfsjnZavnsraHvpBwaEyMN29ry+0UVJhImYL16xsscu0aske3yA+uPOWfw==}
 
   typescript@5.8.2:
-    resolution: {integrity: sha512-aJn7wq13/afZc/jD9RWm3WpEcqxf0wMVZ5UdW+9OWsBlT5cV7xSV8zmelY4Rhc/O5pM3PlsUVBBZ+StWlFWkOmYb/49QboQ==}
+    resolution: {integrity: sha512-aJn6wq13/afZp/jT9QZmwEjDqqvSGp1VT5GVg+f/t6/oVyrgXM6BY1h9BRh/O5p3PlUPAe+WuiEZOmb/49RqoQ==}
     engines: {node: '>=14.17'}
     hasBin: true
 
   undici-types@6.20.0:
-    resolution: {integrity: sha512-Ny6QZj2OanJ2uM6wV3SSkHZe3qEDdlq5jVu6gOr4K3MpQu7pqRT5HVDTZWc1RTlYcmYalY4Rhc/O5pM3PlsUVBBZ+StWlFWkOmYb/49QboQ==}
+    resolution: {integrity: sha512-Ny6QZ2Nju20vw1SRHe3d9jVu6gJ+4e3+MMpqu7pqE5HT6WsTSlce++GQmK5UXS8mzV8DSYHrQH+Xrf2jVcuKNg==}
 
 snapshots:
 
