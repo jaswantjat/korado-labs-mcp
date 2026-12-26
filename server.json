@@ -3,7 +3,7 @@
   "name": "io.github.jaswantjat/korado-labs-mcp",
   "title": "Korado Labs MCP",
   "description": "B2B lead search, contact enrichment, US property LLC skip trace, and competitor ad spy.",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "websiteUrl": "https://github.com/jaswantjat/korado-labs-mcp",
   "repository": {
     "url": "https://github.com/jaswantjat/korado-labs-mcp",
@@ -14,7 +14,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "korado-labs-mcp",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "transport": {
         "type": "stdio"
       },

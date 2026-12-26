@@ -1,6 +1,6 @@
 {
   "name": "korado-labs-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "mcpName": "io.github.jaswantjat/korado-labs-mcp",
   "description": "Model Context Protocol (MCP) server and n8n nodes for B2B lead generation, phone/email enrichment, US real estate LLC skip tracing, and Meta/Google/TikTok competitor ad spy.",
   "type": "module",
