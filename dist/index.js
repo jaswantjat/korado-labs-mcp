@@ -94,7 +94,7 @@ async function handle(message) {
         return ok({
             protocolVersion: params.protocolVersion || "2025-06-18",
             capabilities: { tools: {} },
-            serverInfo: { name: "korado-labs-mcp", version: "0.1.1" },
+            serverInfo: { name: "korado-labs-mcp", version: "0.1.3" },
         });
     }
     if (method === "ping")
