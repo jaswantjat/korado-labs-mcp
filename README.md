@@ -3,6 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![MCP](https://img.shields.io/badge/MCP-stdio-blue)](https://modelcontextprotocol.io)
 [![npm](https://img.shields.io/npm/v/korado-labs-mcp)](https://www.npmjs.com/package/korado-labs-mcp)
+[![Glama](https://glama.ai/mcp/servers/jaswantjat/korado-labs-mcp/badge)](https://glama.ai/mcp/servers/jaswantjat/korado-labs-mcp)
 
 A **Model Context Protocol (MCP) server** and **n8n community nodes** for AI agents (Claude Desktop, Cursor, Claude Code, Windsurf, and any MCP client) to run **B2B lead search**, **contact and phone enrichment**, **US real estate and LLC skip tracing**, and **Meta, Google, and TikTok competitor ad spy** via Apify.
 
