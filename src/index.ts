@@ -86,8 +86,7 @@ async function post(url: string, body: unknown): Promise<unknown> {
 }
 
 function send(message: Json) {
-  const json = JSON.stringify(message);
-  process.stdout.write(`Content-Length: ${Buffer.byteLength(json)}\r\n\r\n${json}`);
+  process.stdout.write(JSON.stringify(message) + "\n");
 }
 
 async function handle(message: Json): Promise<Json | null> {
@@ -101,7 +100,7 @@ async function handle(message: Json): Promise<Json | null> {
     return ok({
       protocolVersion: params.protocolVersion || "2025-06-18",
       capabilities: { tools: {} },
-      serverInfo: { name: "korado-labs-mcp", version: "0.1.3" },
+      serverInfo: { name: "korado-labs-mcp", version: "0.1.4" },
     });
   }
   if (method === "ping") return ok({});
@@ -132,9 +131,10 @@ async function handle(message: Json): Promise<Json | null> {
   return fail(-32601, "Method not found");
 }
 
-let buffer = Buffer.alloc(0);
-process.stdin.on("data", (chunk: Buffer) => {
-  buffer = Buffer.concat([buffer, chunk]);
+let buffer = "";
+process.stdin.setEncoding("utf8");
+process.stdin.on("data", (chunk: string) => {
+  buffer += chunk;
   void drain();
 });
 
@@ -143,22 +143,17 @@ async function drain() {
   if (working) return;
   working = true;
   try {
-    while (true) {
-      const headerEnd = buffer.indexOf("\r\n\r\n");
-      if (headerEnd === -1) break;
-      const header = buffer.subarray(0, headerEnd).toString("utf8");
-      const match = /Content-Length:\s*(\d+)/i.exec(header);
-      if (!match) {
-        buffer = Buffer.alloc(0);
-        break;
+    let nl: number;
+    while ((nl = buffer.indexOf("\n")) !== -1) {
+      const line = buffer.slice(0, nl).replace(/\r$/, "");
+      buffer = buffer.slice(nl + 1);
+      if (!line.trim()) continue;
+      try {
+        const response = await handle(JSON.parse(line) as Json);
+        if (response) send(response);
+      } catch {
+        // skip malformed lines
       }
-      const length = Number(match[1]);
-      const start = headerEnd + 4;
-      if (buffer.length < start + length) break;
-      const raw = buffer.subarray(start, start + length).toString("utf8");
-      buffer = buffer.subarray(start + length);
-      const response = await handle(JSON.parse(raw) as Json);
-      if (response) send(response);
     }
   } finally {
     working = false;
